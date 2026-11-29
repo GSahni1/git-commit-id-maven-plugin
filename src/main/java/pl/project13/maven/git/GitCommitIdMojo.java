@@ -1177,12 +1177,7 @@ public class GitCommitIdMojo extends AbstractMojo {
       }
 
       // read source encoding from project properties for those who still doesn't use UTF-8
-      String sourceEncoding = project.getProperties().getProperty("project.build.sourceEncoding");
-      if (null != sourceEncoding) {
-        sourceCharset = Charset.forName(sourceEncoding);
-      } else {
-        sourceCharset = Charset.defaultCharset();
-      }
+      resolveSourceCharset();
 
       if (skip || skipViaCommandLine) {
         log.info("skip is enabled, skipping execution!");
@@ -1440,6 +1435,15 @@ public class GitCommitIdMojo extends AbstractMojo {
       GitCommitIdPlugin.runPlugin(cb, properties);
     } catch (GitCommitIdExecutionException e) {
       throw new MojoExecutionException(e.getMessage(), e);
+    }
+  }
+
+  private void resolveSourceCharset() {
+    String sourceEncoding = project.getProperties().getProperty("project.build.sourceEncoding");
+    if (null != sourceEncoding) {
+      sourceCharset = Charset.forName(sourceEncoding);
+    } else {
+      sourceCharset = Charset.defaultCharset();
     }
   }
 
