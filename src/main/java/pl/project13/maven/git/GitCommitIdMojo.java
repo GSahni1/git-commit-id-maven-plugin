@@ -1263,7 +1263,7 @@ public class GitCommitIdMojo extends AbstractMojo {
         properties.putAll(contextProperties);
       }
 
-      final GitCommitIdPlugin.Callback cb =
+      final GitCommitIdPlugin.Callback pluginCallback =
           new GitCommitIdPlugin.Callback() {
             @Override
             public Map<String, String> getSystemEnv() {
@@ -1432,7 +1432,7 @@ public class GitCommitIdMojo extends AbstractMojo {
             }
           };
 
-      GitCommitIdPlugin.runPlugin(cb, properties);
+      GitCommitIdPlugin.runPlugin(pluginCallback, properties);
     } catch (GitCommitIdExecutionException e) {
       throw new MojoExecutionException(e.getMessage(), e);
     }
