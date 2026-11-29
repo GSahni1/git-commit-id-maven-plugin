@@ -132,9 +132,10 @@ public class PropertiesReplacer {
 
   private String performReplacement(ReplacementProperty replacementProperty, String content) {
     String evaluationContent = content;
-    if (evaluationContent == null
+    boolean shouldUseConfiguredValue = evaluationContent == null
         || evaluationContent.isEmpty()
-        || replacementProperty.isForceValueEvaluation()) {
+        || replacementProperty.isForceValueEvaluation();
+    if (shouldUseConfiguredValue) {
       evaluationContent = replacementProperty.getValue();
     }
     String result = "";

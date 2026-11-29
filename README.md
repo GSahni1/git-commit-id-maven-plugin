@@ -80,3 +80,9 @@ The best way to ask for features / improvements is [via the Issues section on Gi
 and maybe someone else has some idea or would like to upvote your issue.
 
 That's all folks! **Happy hacking!**
+
+## Build and Test
+Requirements: Java 11+ and Maven 3.9.0+
+    git clone https://github.com/GSahni1/git-commit-id-maven-plugin.git
+    cd git-commit-id-maven-plugin
+    mvn clean test
